@@ -244,10 +244,10 @@
                                         <div class="inactive-hint mt-1 d-none" id="categoryHint"><i class="bi bi-exclamation-triangle me-1"></i>Danh mục đang ẩn: khách sẽ không thấy tour này</div>
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label" for="locationId">Địa điểm <span class="text-danger">*</span></label>
-                                        <select class="form-select" id="locationId"><option value="">-- Chọn địa điểm --</option></select>
+                                        <label class="form-label" for="locationId">Điểm đến<span class="text-danger">*</span></label>
+                                        <select class="form-select" id="locationId"><option value="">-- Chọn điểm đến --</option></select>
                                         <div class="invalid-feedback" id="locationIdFeedback"></div>
-                                        <div class="inactive-hint mt-1 d-none" id="locationHint"><i class="bi bi-exclamation-triangle me-1"></i>Địa điểm đang ẩn: khách sẽ không thấy tour này</div>
+                                        <div class="inactive-hint mt-1 d-none" id="locationHint"><i class="bi bi-exclamation-triangle me-1"></i>Điểm đến đang ẩn: khách sẽ không thấy tour này</div>
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label" for="tourClass">Dòng tour <span class="text-danger">*</span></label>
@@ -770,7 +770,7 @@
 
         if (!$('tourName').value.trim())          { setFieldError('tourName', 'Vui lòng nhập tên tour'); fail('tabBtnGeneral'); }
         if (!$('categoryId').value)               { setFieldError('categoryId', 'Vui lòng chọn danh mục'); fail('tabBtnGeneral'); }
-        if (!$('locationId').value)               { setFieldError('locationId', 'Vui lòng chọn địa điểm'); fail('tabBtnGeneral'); }
+        if (!$('locationId').value)               { setFieldError('locationId', 'Vui lòng chọn điểm đến'); fail('tabBtnGeneral'); }
         if (!$('departureLocation').value.trim()) { setFieldError('departureLocation', 'Vui lòng nhập điểm khởi hành'); fail('tabBtnGeneral'); }
 
         const days = Number($('durationDays').value), nights = Number($('durationNights').value);

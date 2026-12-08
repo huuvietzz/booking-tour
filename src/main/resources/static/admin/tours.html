@@ -332,7 +332,7 @@
                   </button>
                 </th>
                 <th style="width: 150px;">Danh mục</th>
-                <th style="width: 140px;">Địa điểm</th>
+                <th style="width: 140px;">Điểm đến</th>
                 <th class="text-end" style="width: 140px;">
                   <button type="button" class="sort-btn" data-sort="basePrice" onclick="sortBy('basePrice')">
                     Giá cơ bản <i class="bi bi-arrow-down-up sort-icon"></i>
@@ -377,7 +377,7 @@
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label" for="filterLocation">Địa điểm</label>
+            <label class="form-label" for="filterLocation">Điểm đến</label>
             <select class="form-select" id="filterLocation" onchange="onFilterChange()">
               <option value="">Tất cả</option>
             </select>
@@ -457,7 +457,7 @@
   // Các bộ lọc trong form lọc: id ô chọn → nhãn hiển thị trên chip
   const FILTERS = [
     { id: 'filterCategory', label: 'Danh mục',     param: 'categoryId' },
-    { id: 'filterLocation', label: 'Địa điểm',     param: 'locationId' },
+    { id: 'filterLocation', label: 'Điểm đến',     param: 'locationId' },
     { id: 'filterStatus',   label: 'Trạng thái',   param: 'isActive'   },
     { id: 'filterClass',    label: 'Dòng tour',    param: 'tourClass'  },
     { id: 'filterFeatured', label: 'Tour nổi bật', param: 'isFeatured' },
@@ -568,7 +568,7 @@
                 + `${escapeHtml(l.locationName)}${l.isActive ? '' : ' (đang ẩn)'}</option>`));
       }
     } catch (e) {
-      console.error('Không tải được danh mục / địa điểm', e);
+      console.error('Không tải được danh mục / điểm đến', e);
     } finally {
       // Khởi tạo SAU khi đã có option: Choices đọc danh sách option lúc khởi tạo
       makeSearchableSelect('filterCategory');
@@ -635,7 +635,7 @@
 
     tbody.innerHTML = rows.map(t => {
       // Tour đang bật nhưng danh mục / địa điểm bị ẩn → khách vẫn không thấy (cần BE trả categoryActive / locationActive)
-      const hiddenBy = [t.categoryActive === false && 'danh mục', t.locationActive === false && 'địa điểm'].filter(Boolean);
+      const hiddenBy = [t.categoryActive === false && 'danh mục', t.locationActive === false && 'điểm đến'].filter(Boolean);
       const warning = t.isActive && hiddenBy.length
               ? `<div class="hidden-warning mt-1"><i class="bi bi-exclamation-triangle me-1"></i>Khách không thấy: ${hiddenBy.join(', ')} đang ẩn</div>`
               : '';
